@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APAC Coverage Ratio — FY27</title>
+<style>
+  body {
+    background: #18181b;
+    color: #f4f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 32px;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 20px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+  }
+  .stat-card {
+    background: #27272a;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-label { font-size: 12px; color: #a1a1aa; margin: 0 0 4px; }
+  .stat-val { font-size: 22px; font-weight: 500; color: #f4f4f5; margin: 0; }
+  .stat-sub { font-size: 11px; color: #71717a; margin: 2px 0 0; }
+  .danger { color: #f87171; }
+  .success { color: #4ade80; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>APAC Coverage Ratio — FY27</h1>
+<h2 class="sr-only">Line chart showing projected APAC office headcount growth including Hyderabad from June 2026 through January 2027.</h2>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;">
+  <div class="stat-card">
+    <p class="stat-label">APAC total today</p>
+    <p class="stat-val">250</p>
+    <p class="stat-sub">incl. Hyderabad</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-label">APAC total FY27 EOY</p>
+    <p class="stat-val">337</p>
+    <p class="stat-sub success">+35% by fiscal year end</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-label">Current ratio</p>
+    <p class="stat-val danger">1:250</p>
+    <p class="stat-sub">1 tech, all APAC</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-label">Ratio at FY27 EOY</p>
+    <p class="stat-val danger">1:337</p>
+    <p class="stat-sub">without a second hire</p>
+  </div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px;font-size:12px;color:#a1a1aa;">
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5;"></span>Tokyo</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#1D9E75;"></span>Seoul</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#D85A30;"></span>Sydney</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#888780;"></span>Singapore</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#7B5EA7;"></span>Hyderabad</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:16px;height:2px;border-top:2px solid #534AB7;display:inline-block;"></span>Total APAC (1 tech)</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:16px;height:2px;border-top:2px dashed #BA7517;display:inline-block;"></span>Recommended ceiling (1:200)</span>
+</div>
+
+<div style="position:relative;width:100%;height:340px;">
+  <canvas id="apacChart"></canvas>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const labels = ['Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26','Jan 27'];
+const tokyo =     [109,121,126,134,140,149,152,157];
+const seoul =     [37,40,43,45,45,46,46,46];
+const sydney =    [36,44,46,47,48,47,49,49];
+const singapore = [8,10,10,12,12,13,13,13];
+const hyderabad = [60,68,67,68,71,71,72,72];
+const total = tokyo.map((v,i) => v + seoul[i] + sydney[i] + singapore[i] + hyderabad[i]);
+
+new Chart(document.getElementById('apacChart'), {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'Total APAC (1 tech)',
+        data: total,
+        borderColor: '#534AB7',
+        backgroundColor: 'rgba(83,74,183,0.15)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: '#534AB7',
+        fill: true,
+        tension: 0.3,
+      },
+      {
+        label: 'Recommended ceiling (1:200)',
+        data: [200,200,200,200,200,200,200,200],
+        borderColor: '#BA7517',
+        backgroundColor: 'transparent',
+        borderWidth: 1.5,
+        borderDash: [6,4],
+        pointRadius: 0,
+        fill: false,
+      },
+      {
+        label: 'Tokyo',
+        data: tokyo,
+        borderColor: '#185FA5',
+        backgroundColor: 'transparent',
+        borderWidth: 1.5,
+        pointRadius: 2.5,
+        pointBackgroundColor: '#185FA5',
+        fill: false,
+        tension: 0.3,
+      },
+      {
+        label: 'Hyderabad',
+        data: hyderabad,
+        borderColor: '#7B5EA7',
+        backgroundColor: 'transparent',
+        borderWidth: 1.5,
+        pointRadius: 2.5,
+        pointBackgroundColor: '#7B5EA7',
+        fill: false,
+        tension: 0.3,
+      },
+      {
+        label: 'Seoul',
+        data: seoul,
+        borderColor: '#1D9E75',
+        backgroundColor: 'transparent',
+        borderWidth: 1.5,
+        pointRadius: 2.5,
+        pointBackgroundColor: '#1D9E75',
+        fill: false,
+        tension: 0.3,
+      },
+      {
+        label: 'Sydney',
+        data: sydney,
+        borderColor: '#D85A30',
+        backgroundColor: 'transparent',
+        borderWidth: 1.5,
+        pointRadius: 2.5,
+        pointBackgroundColor: '#D85A30',
+        fill: false,
+        tension: 0.3,
+      },
+      {
+        label: 'Singapore',
+        data: singapore,
+        borderColor: '#888780',
+        backgroundColor: 'transparent',
+        borderWidth: 1.5,
+        pointRadius: 2,
+        pointBackgroundColor: '#888780',
+        fill: false,
+        tension: 0.3,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.dataset.label + ': ' + Math.round(ctx.parsed.y)
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { autoSkip: false, maxRotation: 0, font: { size: 11 }, color: '#888780' },
+        grid: { color: 'rgba(136,135,128,0.12)' }
+      },
+      y: {
+        min: 0,
+        max: 380,
+        ticks: { stepSize: 50, font: { size: 11 }, color: '#888780', callback: v => Math.round(v) },
+        grid: { color: 'rgba(136,135,128,0.12)' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
