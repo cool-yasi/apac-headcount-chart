@@ -1,0 +1,99 @@
+<style>
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-tertiary); margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+  th { font-weight: 500; font-size: 12px; color: var(--color-text-secondary); padding: 6px 12px; text-align: right; border-bottom: 0.5px solid var(--color-border-secondary); }
+  th:first-child { text-align: left; }
+  td { padding: 8px 12px; text-align: right; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+  td:first-child { text-align: left; font-weight: 500; }
+  tr:last-child td { border-bottom: none; font-weight: 500; background: var(--color-background-secondary); }
+  .delta-pos { color: var(--color-text-success); }
+  .delta-neg { color: var(--color-text-danger); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; }
+  .badge-pos { background: var(--color-background-success); color: var(--color-text-success); }
+  .badge-neg { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .note { font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px; }
+  .region-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 20px; margin-bottom: 16px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+  .stat-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px; }
+  .stat-val { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .stat-sub { font-size: 11px; color: var(--color-text-tertiary); margin: 2px 0 0; }
+  .divider-col { border-left: 0.5px solid var(--color-border-secondary); }
+  .hub-badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 1px 5px; border-radius: 3px; background: var(--color-background-info); color: var(--color-text-info); margin-left: 4px; vertical-align: middle; }
+</style>
+
+<div class="summary-grid">
+  <div class="stat">
+    <p class="stat-label">EMEA · FY25</p>
+    <p class="stat-val">104</p>
+    <p class="stat-sub">FTE only</p>
+  </div>
+  <div class="stat">
+    <p class="stat-label">EMEA · Today</p>
+    <p class="stat-val">175</p>
+    <p class="stat-sub">FTE only</p>
+  </div>
+  <div class="stat">
+    <p class="stat-label">EMEA · FY27 EOY</p>
+    <p class="stat-val">230</p>
+    <p class="stat-sub">end of fiscal year</p>
+  </div>
+  <div class="stat">
+    <p class="stat-label">Growth since FY25</p>
+    <p class="stat-val" style="color:var(--color-text-success);">+121%</p>
+    <p class="stat-sub">by fiscal year end</p>
+  </div>
+</div>
+
+<div class="region-card">
+  <p class="section-label">EMEA — FTE only</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40%">Office</th>
+        <th style="width:15%">FY25</th>
+        <th style="width:15%" class="divider-col">Today</th>
+        <th style="width:15%">FY27 EOY</th>
+        <th style="width:15%">Delta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Dublin</td>
+        <td>83</td>
+        <td class="divider-col">143</td>
+        <td>201</td>
+        <td class="delta-pos">+58</td>
+      </tr>
+      <tr>
+        <td>United Kingdom <span class="hub-badge">Hub</span></td>
+        <td>7</td>
+        <td class="divider-col">14</td>
+        <td>6</td>
+        <td class="delta-neg">-8</td>
+      </tr>
+      <tr>
+        <td>Munich <span class="hub-badge">Hub</span></td>
+        <td>10</td>
+        <td class="divider-col">9</td>
+        <td>10</td>
+        <td class="delta-pos">+1</td>
+      </tr>
+      <tr>
+        <td>Paris <span class="hub-badge">Hub</span></td>
+        <td>4</td>
+        <td class="divider-col">9</td>
+        <td>13</td>
+        <td class="delta-pos">+4</td>
+      </tr>
+      <tr>
+        <td>Total</td>
+        <td>104</td>
+        <td class="divider-col">175</td>
+        <td>230</td>
+        <td class="delta-pos">+55</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">*UK FY27 EOY figure may reflect a seating vs. headcount discrepancy in facilities data — worth verifying before exec review. Hub offices = fewer than 15 employees; no dedicated IT headcount required.</p>
+</div>
