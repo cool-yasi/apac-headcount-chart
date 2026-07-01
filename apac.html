@@ -1,106 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APAC Headcount Delta — FY27</title>
 <style>
-  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-tertiary); margin: 0 0 8px; }
+  * { box-sizing: border-box; }
+  body {
+    background: #18181b;
+    color: #f4f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 24px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  .subtitle { font-size: 12px; color: #71717a; margin: 0 0 20px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat { background: #27272a; border-radius: 10px; padding: 12px 14px; }
+  .stat-label { font-size: 12px; color: #a1a1aa; margin: 0 0 4px; }
+  .stat-val { font-size: 20px; font-weight: 500; color: #f4f4f5; margin: 0; }
+  .stat-sub { font-size: 11px; color: #71717a; margin: 2px 0 0; }
+  .success { color: #4ade80; }
+  .region-card { background: #1c1c1f; border: 0.5px solid #3f3f46; border-radius: 12px; padding: 16px 20px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  th { font-weight: 500; font-size: 12px; color: var(--color-text-secondary); padding: 6px 12px; text-align: right; border-bottom: 0.5px solid var(--color-border-secondary); }
+  th { font-weight: 500; font-size: 12px; color: #a1a1aa; padding: 6px 12px; text-align: right; border-bottom: 0.5px solid #3f3f46; }
   th:first-child { text-align: left; }
-  td { padding: 8px 12px; text-align: right; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+  td { padding: 8px 12px; text-align: right; border-bottom: 0.5px solid #27272a; color: #f4f4f5; }
   td:first-child { text-align: left; font-weight: 500; }
-  tr:last-child td { border-bottom: none; font-weight: 500; background: var(--color-background-secondary); }
-  .delta-pos { color: var(--color-text-success); }
-  .delta-neg { color: var(--color-text-danger); }
-  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; }
-  .badge-pos { background: var(--color-background-success); color: var(--color-text-success); }
-  .badge-neg { background: var(--color-background-danger); color: var(--color-text-danger); }
-  .badge-new { background: var(--color-background-info); color: var(--color-text-info); }
-  .note { font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px; }
-  .region-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 20px; margin-bottom: 16px; }
-  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
-  .stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
-  .stat-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px; }
-  .stat-val { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
-  .stat-sub { font-size: 11px; color: var(--color-text-tertiary); margin: 2px 0 0; }
-  .divider-col { border-left: 0.5px solid var(--color-border-secondary); }
+  tr:last-child td { border-bottom: none; font-weight: 600; background: #27272a; }
+  .delta-pos { color: #4ade80; }
+  .delta-neg { color: #f87171; }
+  .divider-col { border-left: 0.5px solid #3f3f46; }
+  .note { font-size: 11px; color: #71717a; margin-top: 8px; }
 </style>
-
-<div class="summary-grid">
-  <div class="stat">
-    <p class="stat-label">APAC · FY25</p>
-    <p class="stat-val">~165</p>
-    <p class="stat-sub">at time of last ask</p>
+</head>
+<body>
+<div class="container">
+  <h1>APAC Headcount Delta</h1>
+  <p class="subtitle">FY25 baseline vs. today vs. FY27 EOY forecast · Source: Facilities Planning</p>
+  <div class="summary-grid">
+    <div class="stat"><p class="stat-label">APAC · FY25</p><p class="stat-val">~165</p><p class="stat-sub">at time of last ask</p></div>
+    <div class="stat"><p class="stat-label">APAC · Today</p><p class="stat-val">250</p><p class="stat-sub">incl. Hyderabad</p></div>
+    <div class="stat"><p class="stat-label">APAC · FY27 EOY</p><p class="stat-val">337</p><p class="stat-sub">end of fiscal year</p></div>
+    <div class="stat"><p class="stat-label">Growth since FY25</p><p class="stat-val success">+104%</p><p class="stat-sub">by fiscal year end</p></div>
   </div>
-  <div class="stat">
-    <p class="stat-label">APAC · Today</p>
-    <p class="stat-val">250</p>
-    <p class="stat-sub">incl. Hyderabad</p>
-  </div>
-  <div class="stat">
-    <p class="stat-label">APAC · FY27 EOY</p>
-    <p class="stat-val">337</p>
-    <p class="stat-sub">end of fiscal year</p>
-  </div>
-  <div class="stat">
-    <p class="stat-label">Growth since FY25</p>
-    <p class="stat-val" style="color:var(--color-text-success);">+104%</p>
-    <p class="stat-sub">by fiscal year end</p>
+  <div class="region-card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:40%">Office</th>
+          <th style="width:15%">FY25</th>
+          <th style="width:15%" class="divider-col">Today</th>
+          <th style="width:15%">FY27 EOY</th>
+          <th style="width:15%">Delta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tokyo</td><td>55</td><td class="divider-col">109</td><td>157</td><td class="delta-pos">+48</td></tr>
+        <tr><td>Hyderabad</td><td>77</td><td class="divider-col">60</td><td>72</td><td class="delta-pos">+12</td></tr>
+        <tr><td>South Korea</td><td>29</td><td class="divider-col">37</td><td>46</td><td class="delta-pos">+9</td></tr>
+        <tr><td>Sydney</td><td>9</td><td class="divider-col">36</td><td>49</td><td class="delta-pos">+13</td></tr>
+        <tr><td>Singapore</td><td>—</td><td class="divider-col">8</td><td>13</td><td class="delta-pos">+5</td></tr>
+        <tr><td>Total</td><td>~165</td><td class="divider-col">250</td><td>337</td><td class="delta-pos">+87</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Hyderabad delta reflects a likely contractor/classification change, not attrition. Headcount expected to remain steady.</p>
   </div>
 </div>
-
-<div class="region-card">
-  <p class="section-label">APAC</p>
-  <table>
-    <thead>
-      <tr>
-        <th style="width:40%">Office</th>
-        <th style="width:15%">FY25</th>
-        <th style="width:15%" class="divider-col">Today</th>
-        <th style="width:15%">FY27 EOY</th>
-        <th style="width:15%">Delta</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Tokyo</td>
-        <td>55</td>
-        <td class="divider-col">109</td>
-        <td>157</td>
-        <td class="delta-pos">+48</td>
-      </tr>
-      <tr>
-        <td>Hyderabad</td>
-        <td>77</td>
-        <td class="divider-col">60</td>
-        <td>72</td>
-        <td class="delta-pos">+12</td>
-      </tr>
-      <tr>
-        <td>South Korea</td>
-        <td>29</td>
-        <td class="divider-col">37</td>
-        <td>46</td>
-        <td class="delta-pos">+9</td>
-      </tr>
-      <tr>
-        <td>Sydney</td>
-        <td>9</td>
-        <td class="divider-col">36</td>
-        <td>49</td>
-        <td class="delta-pos">+13</td>
-      </tr>
-      <tr>
-        <td>Singapore</td>
-        <td>—</td>
-        <td class="divider-col">8</td>
-        <td>13</td>
-        <td class="delta-pos">+5</td>
-      </tr>
-      <tr>
-        <td>Total</td>
-        <td>~165</td>
-        <td class="divider-col">250</td>
-        <td>337</td>
-        <td class="delta-pos">+87</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="note">Hyderabad delta reflects a likely contractor/classification change, not attrition. Headcount expected to remain steady.</p>
-</div>
+</body>
+</html>
