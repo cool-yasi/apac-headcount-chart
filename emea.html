@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EMEA Headcount Delta — FY27</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #18181b !important; margin: 0; padding: 0; }
+  .wrap {
     background: #18181b;
     color: #f4f4f5;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    margin: 0;
     padding: 24px;
+    min-height: 100vh;
   }
   .container { max-width: 900px; margin: 0 auto; }
-  h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  h1 { font-size: 16px; font-weight: 600; color: #f4f4f5; margin: 0 0 4px; }
   .subtitle { font-size: 12px; color: #71717a; margin: 0 0 20px; }
   .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
   .stat { background: #27272a; border-radius: 10px; padding: 12px 14px; }
@@ -37,6 +38,7 @@
 </style>
 </head>
 <body>
+<div class="wrap">
 <div class="container">
   <h1>EMEA Headcount Delta — FTE only</h1>
   <p class="subtitle">FY25 baseline vs. today vs. FY27 EOY forecast · Source: Facilities Planning</p>
@@ -67,6 +69,7 @@
     </table>
     <p class="note">*UK FY27 EOY figure may reflect a seating vs. headcount discrepancy in facilities data. Hub offices = fewer than 15 employees; no dedicated IT headcount required.</p>
   </div>
+</div>
 </div>
 </body>
 </html>
